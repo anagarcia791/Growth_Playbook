@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Growth Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e17;
+    --surface: #1a1929;
+    --card: #221f35;
+    --accent1: #e8c547;
+    --accent2: #ff6b6b;
+    --accent3: #4ecdc4;
+    --accent4: #a78bfa;
+    --text: #fffffe;
+    --muted: #a7a5c0;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 32px 24px;
+    min-height: 100vh;
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  header::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--accent1);
+    margin: 20px auto 0;
+    border-radius: 2px;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  h1 em {
+    color: var(--accent1);
+    font-style: italic;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+  @media (max-width: 720px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .card.yellow::before { background: var(--accent1); }
+  .card.red::before { background: var(--accent2); }
+  .card.teal::before { background: var(--accent3); }
+  .card.purple::before { background: var(--accent4); }
+
+  .card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .icon.yellow { background: rgba(232,197,71,0.15); }
+  .icon.red { background: rgba(255,107,107,0.15); }
+  .icon.teal { background: rgba(78,205,196,0.15); }
+  .icon.purple { background: rgba(167,139,250,0.15); }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .tag.yellow { background: rgba(232,197,71,0.12); color: var(--accent1); border: 1px solid rgba(232,197,71,0.25); }
+  .tag.red { background: rgba(255,107,107,0.12); color: var(--accent2); border: 1px solid rgba(255,107,107,0.25); }
+  .tag.teal { background: rgba(78,205,196,0.12); color: var(--accent3); border: 1px solid rgba(78,205,196,0.25); }
+  .tag.purple { background: rgba(167,139,250,0.12); color: var(--accent4); border: 1px solid rgba(167,139,250,0.25); }
+
+  ul.items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  ul.items li {
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+    font-size: 13px;
+  }
+
+  ul.items li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent1);
+    font-size: 11px;
+    top: 1px;
+  }
+
+  ul.items.red li::before { color: var(--accent2); }
+  ul.items.teal li::before { color: var(--accent3); }
+  ul.items.purple li::before { color: var(--accent4); }
+
+  .highlight-box {
+    background: rgba(232,197,71,0.06);
+    border: 1px solid rgba(232,197,71,0.2);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .q-item {
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--muted);
+    border-left: 2px solid;
+  }
+
+  .q-item.yellow { border-color: var(--accent1); }
+  .q-item.red { border-color: var(--accent2); }
+  .q-item.teal { border-color: var(--accent3); }
+  .q-item.purple { border-color: var(--accent4); }
+
+  .disc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .disc-item {
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .disc-item .disc-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .disc-item .disc-label.green { color: #6ee7b7; }
+  .disc-item .disc-label.orange { color: #fbbf24; }
+  .disc-item .disc-label.blue { color: #93c5fd; }
+
+  .disc-item p {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .strategy-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .strategy-item:last-child { border-bottom: none; }
+
+  .strategy-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--accent4);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 24px;
+  }
+
+  .strategy-content strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .strategy-content span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .roi-block {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .roi-cell {
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+  }
+
+  .roi-cell .roi-q {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent1);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .roi-cell .roi-a {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+  }
+
+  .section-header .line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .full-span { grid-column: 1 / -1; }
+
+  .brand-wheel {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .bw-item {
+    background: rgba(78,205,196,0.06);
+    border: 1px solid rgba(78,205,196,0.15);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .bw-item strong {
+    display: block;
+    color: var(--accent3);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <p class="subtitle">Mentor Sessions · Personal Growth Reference</p>
+    <h1>Your <em>Growth</em> Playbook</h1>
+  </header>
+
+  <!-- IMPOSTOR SYNDROME -->
+  <div class="section-header">
+    <h2>🧠 Impostor Syndrome</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="grid grid-2" style="margin-bottom:20px">
+    <div class="card red">
+      <h2><span class="icon red">⚡</span> Triggers</h2>
+      <ul class="items red">
+        <li>Anticipating future performance expectations</li>
+        <li>Starting new projects or assignments</li>
+        <li>Being evaluated or assessed by others</li>
+        <li>Being put on the spot in meetings</li>
+        <li>Struggling to self-promote</li>
+        <li>Feeling compromised by others' expectations</li>
+      </ul>
+      <div class="highlight-box">Root: Fear of Future Failure & Maintaining Standards. Difficulty accepting compliments.</div>
+    </div>
+
+    <div class="card yellow">
+      <h2><span class="icon yellow">🛡️</span> How to Manage It</h2>
+      <div class="question-list">
+        <div class="q-item yellow">What am I afraid of in this situation?</div>
+        <div class="q-item yellow">What things do I say to myself?</div>
+        <div class="q-item yellow">What makes me think I'm not good enough?</div>
+        <div class="q-item yellow">What did I learn from past experiences?</div>
+        <div class="q-item yellow">What is the WORST that can happen — really?</div>
+        <div class="q-item yellow">What is the real impact on my life?</div>
+      </div>
+      <div class="highlight-box">💡 Use the impostor to <strong>drive you</strong>, not hold you. Fear = no plan. Make a plan.</div>
+    </div>
+  </div>
+
+  <div class="card teal" style="margin-bottom:28px">
+    <h2><span class="icon teal">🔁</span> Fear Response Modes</h2>
+    <div class="grid grid-3">
+      <div class="q-item teal"><strong style="color:var(--accent3)">Fight</strong><br>Confront the threat head-on</div>
+      <div class="q-item teal"><strong style="color:var(--accent3)">Flight</strong><br>Run away / avoidance behavior</div>
+      <div class="q-item teal"><strong style="color:var(--accent3)">Freeze</strong><br>Become immobilized ← watch for this</div>
+    </div>
+  </div>
+
+  <!-- STRATEGIC THINKING -->
+  <div class="divider"></div>
+  <div class="section-header">
+    <h2>🎯 Strategic Thinking</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="grid grid-2" style="margin-bottom:20px">
+    <div class="card purple">
+      <h2><span class="icon purple">🧩</span> The 7 Components</h2>
+      <div class="strategy-item">
+        <div class="strategy-num">1</div>
+        <div class="strategy-content"><strong>Systems Thinking</strong><span>See how parts interconnect & downstream impacts</span></div>
+      </div>
+      <div class="strategy-item">
+        <div class="strategy-num">2</div>
+        <div class="strategy-content"><strong>Critical Thinking</strong><span>Analyze objectively, evaluate evidence before conclusions</span></div>
+      </div>
+      <div class="strategy-item">
+        <div class="strategy-num">3</div>
+        <div class="strategy-content"><strong>Business Acumen</strong><span>Understand how business makes money & creates value</span></div>
+      </div>
+      <div class="strategy-item">
+        <div class="strategy-num">4</div>
+        <div class="strategy-content"><strong>Pattern Recognition</strong><span>Use past situations to anticipate future outcomes</span></div>
+      </div>
+      <div class="strategy-item">
+        <div class="strategy-num">5</div>
+        <div class="strategy-content"><strong>Prioritization & Trade-offs</strong><span>Conscious choices about what to pursue & sacrifice</span></div>
+      </div>
+      <div class="strategy-item">
+        <div class="strategy-num">6</div>
+        <div class="strategy-content"><strong>Scenario Planning</strong><span>Imagine multiple futures, prepare strategies for each</span></div>
+      </div>
+      <div class="strategy-item">
+        <div class="strategy-num">7</div>
+        <div class="strategy-content"><strong>Influence & Storytelling</strong><span>Communicate ideas that persuade and drive action</span></div>
+      </div>
+    </div>
+
+    <div class="card yellow">
+      <h2><span class="icon yellow">❓</span> Strategy Questions to Ask</h2>
+      <div class="question-list">
+        <div class="q-item yellow">What are the positive and negative scenarios (forecast)?</div>
+        <div class="q-item yellow">What are the pitfalls I need to watch for?</div>
+        <div class="q-item yellow">Have I dug deeper into the real problem?</div>
+        <div class="q-item yellow">What would I change to solve the situation?</div>
+      </div>
+
+      <h2 style="margin-top:20px"><span class="icon yellow">⚖️</span> Complex Decisions</h2>
+      <ul class="items" style="margin-top:8px">
+        <li>Understand the real problem — WHY is info missing?</li>
+        <li>Ask targeted questions, then move forward</li>
+        <li>Pattern recognition + gut check + validate with others</li>
+        <li>Scenario-test & plan mitigation</li>
+        <li>Course-correct quickly when needed</li>
+      </ul>
+      <div class="highlight-box">✓ Not afraid to admit I'm wrong and pivot quickly.</div>
+    </div>
+  </div>
+
+  <!-- DISC + BRAND -->
+  <div class="divider"></div>
+  <div class="section-header">
+    <h2>🪞 Self-Awareness & Brand</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="grid grid-2" style="margin-bottom:20px">
+    <div class="card teal">
+      <h2><span class="icon teal">📊</span> DISC Profile — Primary Style: Steadiness (S)</h2>
+
+      <!-- Score bar visual -->
+      <div style="margin-bottom:16px">
+        <div style="display:flex;flex-direction:column;gap:7px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:11px;font-weight:600;color:var(--accent2);width:14px;text-align:right">D</span>
+            <div style="flex:1;background:rgba(255,255,255,0.06);border-radius:4px;height:10px">
+              <div style="width:18%;background:var(--accent2);height:10px;border-radius:4px"></div>
+            </div>
+            <span style="font-size:11px;color:var(--muted);width:28px">18%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:11px;font-weight:600;color:#fbbf24;width:14px;text-align:right">i</span>
+            <div style="flex:1;background:rgba(255,255,255,0.06);border-radius:4px;height:10px">
+              <div style="width:36%;background:#fbbf24;height:10px;border-radius:4px"></div>
+            </div>
+            <span style="font-size:11px;color:var(--muted);width:28px">36%</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:11px;font-weight:600;color:var(--accent3);width:14px;text-align:right">S</span>
+            <div style="flex:1;background:rgba(255,255,255,0.06);border-radius:4px;height:10px">
+              <div style="width:68%;background:var(--accent3);height:10px;border-radius:4px"></div>
+            </div>
+            <span style="font-size:11px;color:var(--muted);width:28px">68% ★</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-size:11px;font-weight:600;color:var(--accent4);width:14px;text-align:right">C</span>
+            <div style="flex:1;background:rgba(255,255,255,0.06);border-radius:4px;height:10px">
+              <div style="width:44%;background:var(--accent4);height:10px;border-radius:4px"></div>
+            </div>
+            <span style="font-size:11px;color:var(--muted);width:28px">44%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="disc-grid">
+        <div class="disc-item">
+          <div class="disc-label green">Key Traits (S)</div>
+          <p>Even-tempered · Accommodating · Patient · Humble · Tactful</p>
+        </div>
+        <div class="disc-item">
+          <div class="disc-label green">Strengths</div>
+          <p>Loyal · Stable · Good listener · Creates team harmony · Works in specialized areas</p>
+        </div>
+        <div class="disc-item">
+          <div class="disc-label orange">Growth Areas</div>
+          <p>Resists change · Takes things personally · Avoids confrontation · Holds grudges · Over-sensitive</p>
+        </div>
+        <div class="disc-item">
+          <div class="disc-label orange">Fears</div>
+          <p>Loss of stability · Change · Offending others · Pressure to decide quickly</p>
+        </div>
+        <div class="disc-item" style="grid-column:1/-1">
+          <div class="disc-label blue">Motivations & Workplace</div>
+          <p>Stability · Sincere appreciation · Cooperation · Opportunity to help others. Performs best in stable, supportive environments with clear expectations and minimal conflict.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card red">
+      <h2><span class="icon red">🏷️</span> Your Brand</h2>
+      <div class="brand-wheel">
+        <div class="bw-item"><strong>The Core Question</strong>When I'm not in the room, what do people say about me?</div>
+        <div class="bw-item"><strong>Perception</strong>Am I reliable? Do people want to work with me?</div>
+        <div class="bw-item"><strong>Reputation</strong>How many people know what I'm good at?</div>
+        <div class="bw-item"><strong>Performance</strong>How do I remain a high performer?</div>
+      </div>
+      <div class="highlight-box">WIIFM: What can people do for me? What can I do for them? Build transactional + relational reciprocity.</div>
+    </div>
+  </div>
+
+  <!-- NEGOTIATION -->
+  <div class="divider"></div>
+  <div class="section-header">
+    <h2>🤝 Negotiation</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="grid grid-2" style="margin-bottom:20px">
+    <div class="card purple">
+      <h2><span class="icon purple">🎭</span> My Negotiation Style</h2>
+      <div class="tag-list">
+        <span class="tag purple">✦ Accommodator (Lose-Win)</span>
+        <span class="tag purple">✦ Relationship-Builder</span>
+      </div>
+      <ul class="items purple" style="margin-top:14px">
+        <li>Prioritize relationships over outcomes</li>
+        <li>May give in too easily to maintain harmony</li>
+        <li>Long-term focus beyond the current deal</li>
+        <li>Avoid conflict — want everyone happy</li>
+      </ul>
+      <div class="highlight-box">Strategy: Get info on what people expect FIRST → then set your own expectation. Never use defensive mode.</div>
+    </div>
+
+    <div class="card yellow">
+      <h2><span class="icon yellow">💡</span> Buy-in & Influence</h2>
+      <ul class="items">
+        <li>People trust is tied to your brand</li>
+        <li>Read the room — what do people need from you?</li>
+        <li>Identify: does this person need oversight or independence?</li>
+        <li>Judgment others make → impacts your future interactions</li>
+      </ul>
+      <div class="question-list" style="margin-top:12px">
+        <div class="q-item yellow">How do you like to work with me?</div>
+        <div class="q-item yellow">What do people need from you?</div>
+        <div class="q-item yellow">How can I create a safe space to say things?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISTAKES & BOUNDARIES -->
+  <div class="divider"></div>
+  <div class="section-header">
+    <h2>🚧 Mistakes & Boundaries</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="grid grid-3" style="margin-bottom:20px">
+    <div class="card red">
+      <p style="font-size:11px;color:var(--accent2);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:8px">Mistake 1</p>
+      <h2 style="font-size:16px">Long hours ≠ Hard work</h2>
+      <p style="color:var(--muted);font-size:13px;margin-top:8px">Work <em>smarter</em>, not harder. Hours are not the measure of value.</p>
+    </div>
+    <div class="card red">
+      <p style="font-size:11px;color:var(--accent2);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:8px">Mistake 2</p>
+      <h2 style="font-size:16px">Yes ≠ Proving value</h2>
+      <p style="color:var(--muted);font-size:13px;margin-top:8px">Saying yes to everything does not make you more reliable or valuable.</p>
+    </div>
+    <div class="card red">
+      <p style="font-size:11px;color:var(--accent2);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:8px">Mistake 3</p>
+      <h2 style="font-size:16px">Yes = No to something else</h2>
+      <p style="color:var(--muted);font-size:13px;margin-top:8px">Every yes is a trade-off. Know what you're giving up.</p>
+    </div>
+  </div>
+
+  <div class="card yellow">
+    <h2><span class="icon yellow">🔍</span> Before Committing — The ROI Check</h2>
+    <div class="roi-block">
+      <div class="roi-cell">
+        <div class="roi-q">WHAT</div>
+        <div class="roi-a">What exactly am I doing?</div>
+      </div>
+      <div class="roi-cell">
+        <div class="roi-q">WHY</div>
+        <div class="roi-a">Why am I doing it?</div>
+      </div>
+      <div class="roi-cell">
+        <div class="roi-q">GET</div>
+        <div class="roi-a">What will I get from it?</div>
+      </div>
+    </div>
+    <div class="question-list" style="margin-top:14px">
+      <div class="q-item yellow">Am I trading time for money — is that the right trade?</div>
+      <div class="q-item yellow">What am I afraid of if I say NO?</div>
+      <div class="q-item yellow">Is this commitment from habit, obligation, or fear?</div>
+      <div class="q-item yellow">Do I fear not being included, or feel guilty for not doing it?</div>
+    </div>
+    <div class="highlight-box">⚠️ Everything LOOKS like an investment. Check what really matters. Fear is the root of how you react.</div>
+  </div>
+
+  <!-- GROWTH KEYS -->
+  <div class="divider"></div>
+  <div class="section-header">
+    <h2>🌱 Keys for Growth</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card teal">
+      <h2><span class="icon teal">🚀</span> Growth Principles</h2>
+      <div class="tag-list">
+        <span class="tag teal">Networking</span>
+        <span class="tag teal">Understanding people dynamics</span>
+        <span class="tag teal">Being thankful</span>
+        <span class="tag teal">Helping others grow</span>
+      </div>
+      <ul class="items teal" style="margin-top:14px">
+        <li>Understand what you DON'T want first → clarifies what you do</li>
+        <li>Know your weaknesses clearly</li>
+        <li>Find evidence to counter impostor thoughts</li>
+        <li>Show up more prepared to exposure moments</li>
+      </ul>
+    </div>
+
+    <div class="card purple">
+      <h2><span class="icon purple">📋</span> Perfectionism Antidote</h2>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:14px">As a perfectionist, define <strong style="color:var(--text)">"what good looks like"</strong> — treat it as your Definition of DONE.</p>
+      <div class="q-item purple"><strong style="color:var(--accent4)">Instead of:</strong> "Make a pretty presentation"</div>
+      <div style="height:8px"></div>
+      <div class="q-item purple"><strong style="color:var(--accent4)">Define:</strong> Specific attributes — format, audience, length, key message, success criteria</div>
+      <div class="highlight-box" style="margin-top:14px">Normalize discomfort. Acknowledge the fear. Write it down. Then make a plan.</div>
+    </div>
+  </div>
+
+  <footer>Personal Growth Reference · Mentor Sessions Notes</footer>
+</div>
+</body>
+</html>
